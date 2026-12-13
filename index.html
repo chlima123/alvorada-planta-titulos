@@ -70,6 +70,14 @@ button.icon:hover,button.chip:hover{border-color:#c9c2b4}
 .kind.terreno{color:var(--terreno)} .kind.casa{color:var(--casa)} .kind.cessao{color:var(--cessao)}
 .card .titular{font-size:12.5px;color:var(--ink2);line-height:1.35}
 .card .lot{font-size:11.5px;color:var(--ink3);margin-top:4px}
+.card .cts{margin-top:8px;border-top:1px dotted var(--line);padding-top:7px;display:flex;flex-direction:column;gap:6px}
+.card .ctsh{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--ink3)}
+.card .ct{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card .ct .who{flex:1 1 100%;font-size:11px;color:var(--ink3);line-height:1.3;margin-bottom:-2px}
+.card .ct .tel{font:700 12.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.card .ct .tel:hover{color:var(--ac);border-bottom-color:var(--ac)}
+.card .ct .wa{font:700 10.5px/1 inherit;letter-spacing:.02em;padding:5px 9px;border-radius:999px;background:#1faa59;color:#fff;text-decoration:none;margin-left:auto}
+.card .ct .wa:hover{background:#178a48}
 .card .nota{font-size:11.5px;color:var(--ink3);margin-top:6px;border-top:1px dotted var(--line);padding-top:6px;line-height:1.4}
 
 footer.notes{margin-top:22px;border-top:1px solid var(--line);padding-top:14px;font-size:12px;color:var(--ink3);line-height:1.55;max-width:100ch}
@@ -142,12 +150,13 @@ footer.notes li{margin:3px 0}
       <li>A posição marca o <b>número do título dentro do lote</b>, localizado na planta por leitura ampliada e conferido um a um. Quadra/lote vêm dessa mesma leitura: <b>confirmar na Secretaria</b> (livro "Registro de Títulos", art. 22 do Estatuto).</li>
       <li>Compra-se um <b>Título de Associado Proprietário</b> (nominativo, 1 voto), com o lote anexo e inseparável — não se compra "um terreno" solto. Pessoa jurídica não pode adquirir; a Diretoria aprova o comprador.</li>
       <li>Taxa de manutenção em atraso por 3 meses faz <b>perder o título sem indenização</b>. Transferências ficam suspensas entre a convocação de Assembleia e o dia dela.</li>
+      <li>Os <b>telefones e os links de WhatsApp</b> de cada cartão vêm das fichas do Obsidian dos títulos (lista de 13/12/2026, já com as três correções de número feitas no mesmo dia). O botão abre a conversa no número informado: ele <b>não confirma</b> que quem atende é o titular — em quatro títulos o contato é intermediário declarado ou presumido. Nenhum número foi conferido por ligação.</li>
     </ul>
   </footer>
 </div>
 
 <script>
-const PTS = [{"t": "027", "tipo": "casa", "lote": "04", "quadra": "", "titular": "Eliane Cristina de Freitas", "valor": "A combinar", "nota": "Casa no lote — valor não declarado na lista.", "xf": 61.226, "yf": 21.457}, {"t": "055", "tipo": "terreno", "lote": "01", "quadra": "", "titular": "Edna Travassos da Rocha Freire", "valor": "A combinar", "nota": "Terreno. Contato por intermediária (Ângela Moliterno, (81) 98825-3381).", "xf": 34.479, "yf": 86.713}, {"t": "057", "tipo": "terreno", "lote": "06", "quadra": "Q12", "titular": "José Nóbrega de Paiva", "valor": "A combinar", "nota": "Terreno livre de construção — o mais barato de entrar, se o preço aparecer.", "xf": 79.295, "yf": 72.286}, {"t": "069", "tipo": "casa", "lote": "13", "quadra": "", "titular": "Hélio Monteiro", "valor": "A combinar", "nota": "Casa no lote — valor não declarado na lista.", "xf": 55.835, "yf": 81.229}, {"t": "076", "tipo": "terreno", "lote": "10", "quadra": "Q14", "titular": "João Batista Bezerra da Silva", "valor": "A combinar", "nota": "Terreno — valor não declarado na lista.", "xf": 64.277, "yf": 76.518}, {"t": "090", "tipo": "casa", "lote": "12", "quadra": "", "titular": "Leonardo Santos Inácio", "valor": "R$ 700.000", "nota": "Única casa com preço junto da 190. Contato por intermediário (Rodrigo).", "xf": 56.754, "yf": 78.543}, {"t": "164", "tipo": "cessao", "lote": "05", "quadra": "Q11", "titular": "Maria de Fátima Rocha Melo Sampaio", "valor": "A combinar", "nota": "Cessão de uso — regime sem cobertura no estatuto: perguntar por escrito se é comodato ou venda disfarçada.", "xf": 85.634, "yf": 72.359}, {"t": "190", "tipo": "casa", "lote": "10", "quadra": "", "titular": "Gerline Maciel da Costa", "valor": "R$ 680.000", "nota": "Casa com preço declarado — o mais baixo da lista.", "xf": 53.555, "yf": 71.439}, {"t": "205", "tipo": "casa", "lote": "05", "quadra": "", "titular": "Nilson Moura", "valor": "A combinar", "nota": "Casa no lote — valor não declarado na lista.", "xf": 58.501, "yf": 59.772}, {"t": "249", "tipo": "terreno", "lote": "06", "quadra": "", "titular": "Espólio de Ana Maria de Oliveira Cavalcanti", "valor": "A combinar", "nota": "Terreno em espólio: só transferível com inventário encerrado e herdeiro único (art. 24 e 25).", "xf": 62.47, "yf": 64.372}];
+const PTS = [{"t": "027", "tipo": "casa", "lote": "04", "quadra": "", "titular": "Eliane Cristina de Freitas", "valor": "A combinar", "nota": "Casa no lote — valor não declarado na lista.", "xf": 61.226, "yf": 21.457, "contatos": [{"nome": "", "tel": "(81) 3459-2630", "wa": "558134592630"}, {"nome": "", "tel": "(81) 99536-7557", "wa": "5581995367557"}]}, {"t": "055", "tipo": "terreno", "lote": "01", "quadra": "", "titular": "Edna Travassos da Rocha Freire", "valor": "A combinar", "nota": "Terreno. Contato por intermediária (Ângela Moliterno, (81) 98825-3381).", "xf": 34.479, "yf": 86.713, "contatos": [{"nome": "Ângela Moliterno — intermediária", "tel": "(81) 98825-3381", "wa": "5581988253381"}, {"nome": "Weydson Freire", "tel": "(81) 99667-5588", "wa": "5581996675588"}]}, {"t": "057", "tipo": "terreno", "lote": "06", "quadra": "Q12", "titular": "José Nóbrega de Paiva", "valor": "A combinar", "nota": "Terreno livre de construção — o mais barato de entrar, se o preço aparecer.", "xf": 79.295, "yf": 72.286, "contatos": [{"nome": "", "tel": "(81) 99965-2084", "wa": "5581999652084"}]}, {"t": "069", "tipo": "casa", "lote": "13", "quadra": "", "titular": "Hélio Monteiro", "valor": "A combinar", "nota": "Casa no lote — valor não declarado na lista.", "xf": 55.835, "yf": 81.229, "contatos": [{"nome": "", "tel": "(81) 99996-6464", "wa": "5581999966464"}]}, {"t": "076", "tipo": "terreno", "lote": "10", "quadra": "Q14", "titular": "João Batista Bezerra da Silva", "valor": "A combinar", "nota": "Terreno — valor não declarado na lista.", "xf": 64.277, "yf": 76.518, "contatos": [{"nome": "", "tel": "(81) 3266-1787", "wa": "558132661787"}, {"nome": "", "tel": "(81) 99961-5272", "wa": "5581999615272"}]}, {"t": "090", "tipo": "casa", "lote": "12", "quadra": "", "titular": "Leonardo Santos Inácio", "valor": "R$ 700.000", "nota": "Única casa com preço junto da 190. Contato por intermediário (Rodrigo).", "xf": 56.754, "yf": 78.543, "contatos": [{"nome": "Rodrigo — intermediário", "tel": "(81) 99627-0699", "wa": "5581996270699"}]}, {"t": "164", "tipo": "cessao", "lote": "05", "quadra": "Q11", "titular": "Maria de Fátima Rocha Melo Sampaio", "valor": "A combinar", "nota": "Cessão de uso — regime sem cobertura no estatuto: perguntar por escrito se é comodato ou venda disfarçada.", "xf": 85.634, "yf": 72.359, "contatos": [{"nome": "Leonardo — intermediário", "tel": "(81) 99961-4545", "wa": "5581999614545"}]}, {"t": "190", "tipo": "casa", "lote": "10", "quadra": "", "titular": "Gerline Maciel da Costa", "valor": "R$ 680.000", "nota": "Casa com preço declarado — o mais baixo da lista.", "xf": 53.555, "yf": 71.439, "contatos": [{"nome": "Gerline ou Carlos", "tel": "(81) 99961-1011", "wa": "5581999611011"}, {"nome": "Gerline ou Carlos", "tel": "(81) 99986-6053", "wa": "5581999866053"}]}, {"t": "205", "tipo": "casa", "lote": "05", "quadra": "", "titular": "Nilson Moura", "valor": "A combinar", "nota": "Casa no lote — valor não declarado na lista.", "xf": 58.501, "yf": 59.772, "contatos": [{"nome": "", "tel": "(81) 98814-5336", "wa": "5581988145336"}]}, {"t": "249", "tipo": "terreno", "lote": "06", "quadra": "", "titular": "Espólio de Ana Maria de Oliveira Cavalcanti", "valor": "A combinar", "nota": "Terreno em espólio: só transferível com inventário encerrado e herdeiro único (art. 24 e 25).", "xf": 62.47, "yf": 64.372, "contatos": [{"nome": "Ana Fátima O. de Cavalcanti", "tel": "(81) 99961-1989", "wa": "5581999611989"}]}];
 const IMG_W = 3376, IMG_H = 2717;
 const NAMES = {terreno:"terreno", casa:"casa", cessao:"cessão de uso"};
 
@@ -169,6 +178,16 @@ function money(v){
 }
 const order = PTS.slice().sort((a,b)=>a.t.localeCompare(b.t));
 const CARDS = [];
+function telHref(t){ return 'tel:+' + t.replace(/\D/g,''); }
+function ctsHTML(p){
+  if(!p.contatos || !p.contatos.length) return '';
+  const rows = p.contatos.map(c=>{
+    const quem = c.nome ? `<span class="who">${c.nome}</span>` : '';
+    return `<div class="ct">${quem}<a class="tel" href="${telHref(c.tel)}" title="Ligar para ${c.tel}">${c.tel}</a>
+      <a class="wa" href="https://wa.me/${c.wa}" target="_blank" rel="noopener" title="Abrir conversa no WhatsApp com ${c.tel}">WhatsApp</a></div>`;
+  }).join('');
+  return `<div class="cts"><div class="ctsh">Contato${p.contatos.length>1?'s':''} na lista</div>${rows}</div>`;
+}
 for(const p of order){
   const el = document.createElement('article');
   el.className = 'card ' + p.tipo;
@@ -178,7 +197,9 @@ for(const p of order){
     <div class="kind ${p.tipo}">${NAMES[p.tipo]}</div>
     <div class="titular">${p.titular}</div>
     <div class="lot">lote ${p.lote}${p.quadra ? ' · quadra '+p.quadra : ''} · lido na planta</div>
+    ${ctsHTML(p)}
     <div class="nota">${p.nota}</div>`;
+  el.querySelectorAll('a').forEach(a=>a.addEventListener('click', ev=>ev.stopPropagation()));
   el.addEventListener('click', ()=>focus(p.t));
   cards.appendChild(el);
   CARDS.push(el);
